@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "job-scrapper-bio"
+version = "0.1.0"
+description = "Computational Biology & Bioinformatics job aggregator combining JobSpy and custom company career portals"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "python-jobspy>=1.5.0",
+    "pandas>=2.1.2",
+    "openpyxl>=3.1.0",
+    "beautifulsoup4>=4.12.2",
+    "curl-cffi>=0.16.2",
+    "requests>=2.32.4",
+    "pydantic>=2.3.0",
+    "pyyaml>=6.0",
+    "pypdf>=5.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+bio-jobs = "job_scrapper_bio.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["job_scrapper_bio*"]

@@ -1,0 +1,39 @@
+category,cli_flag,config_key,accepted_values,default,use_case
+Search Query,QUERY (positional),search_terms,"Any job title or boolean query (e.g. ""Software Engineer"")",config.yaml search_terms,"Search a specific role across boards, companies, and LinkedIn posts (works for CompBio, Data Science, SWE, etc.)"
+Location,--location,jobspy.location,"City, state, or country (e.g. ""Hyderabad"", ""London"")",null (global),"Focus search on a city/region; leave unset for a global search across countries"
+Country Domain,--country-indeed,jobspy.country_indeed,"Country name supported by Indeed/Glassdoor/SEEK (e.g. india, usa, uk, germany, singapore)",null (global),"Target a specific country portal; omit for multi-country global search (global_countries)"
+Search Radius,--distance,jobspy.distance,Integer miles (>= 0),50,Control radius around --location on Indeed/Glassdoor/ZipRecruiter
+Remote Only,--remote,jobspy.is_remote,"Flag (true/false)",false,Restrict results exclusively to remote positions
+Include Remote With City,--no-include-remote,jobspy.include_remote,"Flag (true by default; --no-include-remote disables)",true,Always include remote opportunities alongside any city you search
+Job Type,--job-type,jobspy.job_type,"fulltime, parttime, contract, temporary, internship, perdiem, other, volunteer",null (all),Filter postings by employment type
+Posting Age,--hours-old,jobspy.hours_old,Integer hours (>= 0),null (any age),Limit job board results to recent postings (e.g. 24 for past day)
+Easy Apply,--easy-apply,jobspy.easy_apply,"Flag (true/false)",false,Filter for roles hosted directly on the job board
+Results Per Board,-n / --results-wanted,jobspy.results_wanted,Integer (>= 1),20,Control how many results to fetch per job board per query
+Pagination Offset,--offset,jobspy.offset,Integer (>= 0),0,Skip the first N results to fetch the next page across runs
+Job Boards,--site,jobspy.sites,"Comma list: indeed, linkedin, glassdoor, naukri, zip_recruiter, seek, bayt, bdjobs, hellowork","indeed,linkedin,glassdoor,naukri",Choose which JobSpy boards to query (e.g. exclude rate-limited sites)
+Fetch Full Descriptions,--fetch-description,jobspy.fetch_description,"Flag (true/false)",false,Fetch full job page descriptions on boards that omit them in search results
+Description Format,--description-format,jobspy.description_format,"markdown, html, plain",markdown,Choose output formatting for job description text
+Annualize Salaries,--enforce-annual-salary,jobspy.enforce_annual_salary,"Flag (true/false)",false,Convert hourly/daily/weekly/monthly pay to yearly amounts
+LinkedIn Company IDs,--linkedin-company-ids,jobspy.linkedin_company_ids,Comma-separated numeric LinkedIn company IDs,null,Restrict LinkedIn job search to specific target company IDs
+Proxies,--proxies,jobspy.proxies,"Proxy URL, comma list, or path to proxy file",null,Rotate IPs to avoid 403/429 blocks on LinkedIn or Glassdoor
+CA Certificate,--ca-cert,jobspy.ca_cert,Path to .pem/.crt CA bundle,null,Verify TLS when routing through an intercepting proxy
+User-Agent,--user-agent,jobspy.user_agent,Custom HTTP User-Agent string,null,Override default HTTP User-Agent header
+Config File,-c / --config,N/A,Path to YAML file,config.yaml,Use a custom configuration profile (e.g. separate configs for SWE vs Bio)
+Replace Company List,-s / --sources,sources_file,Path to .csv or .xlsx file,companies.csv,Swap the default companies.csv with a different spreadsheet
+Add Extra Company List,--extra-sources,extra_sources_files,Path to .csv or .xlsx file (repeatable),[],Merge extra companies and URLs alongside existing companies.csv
+Add Single Company,--add-company,N/A,"'Company Name=https://careers.url' (repeatable)",[],Quickly append one or more companies from CLI alongside companies.csv
+Match Keywords,--match-keywords,match_keywords,Comma-separated keywords,config.yaml match_keywords,Match keywords across job title, description, requirements, skills, and experience
+Filter Boards Too,--filter-boards,N/A,"Flag (true/false)",false,Also apply --match-keywords post-filtering to JobSpy board results
+Disable Company Filter,--no-company-filter,company_crawler.filter_by_keywords,"Flag (true/false)",false,Export every open role from companies.csv without keyword filtering
+Skip JobSpy Boards,--skip-boards,N/A,"Flag (true/false)",false,Crawl only companies.csv and LinkedIn hiring posts
+Skip Company Websites,--skip-companies,N/A,"Flag (true/false)",false,Query only JobSpy boards and LinkedIn hiring posts
+LinkedIn Posts Window,--posts-hours,linkedin_posts.hours_old,Integer hours (default 24),24,Control lookback window for public LinkedIn hiring posts
+Disable LinkedIn Posts,--no-linkedin-posts,linkedin_posts.enabled,"Flag (true/false)",false,Exclude LinkedIn hiring posts from results
+Only New Jobs,--only-new,export.only_new,"Flag (true/false)",false,Export only jobs whose URL was not seen in previous runs (seen_jobs.json)
+Resume PDF,--resume,resume.path,Path to resume .pdf file,Auto-detected *.pdf in repo,Extract skills and output matched_requirements and missing_keywords in 2nd CSV
+Disable Resume Matching,--no-resume,resume.enabled,"Flag (true/false)",false,Omit resume comparison columns from the 2nd summary CSV
+Output Columns,--fields,export.columns,"Comma list of JobSpy columns or 'all'",All 34 JobSpy columns,Filter columns written to the first CSV/JSON/JSONL output
+Primary Output File,-o / --output,export.output_dir,"Path ending in .csv, .json, or .jsonl",output/jobs.csv & output/jobs.jsonl,Save full job records to a custom local file
+Summary Output File,--summary-output,export.summary_file,Path ending in .csv,output/jobs_summary.csv,Save concise summary CSV (title, company, location, job_url, site, key_skills + resume match)
+Print Stdout,--stdout,N/A,"Flag (true/false)",false,Print preview JSON Lines to stdout in addition to saving CSVs
+Diagnostics,-q / --quiet or -v / --verbose,jobspy.verbose,0 (errors) / 1 (warnings) / 2 (info),1,Adjust log verbosity

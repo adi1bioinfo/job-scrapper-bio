@@ -1,0 +1,80 @@
+# Search configuration (supports Computational Biology, Data Science, Software Engineering, or any role)
+sources_file: companies.csv
+# Optional additional CSV/Excel company lists to merge alongside companies.csv:
+extra_sources_files: []
+
+# Default search terms used when running `bio-jobs` without a QUERY argument.
+search_terms:
+  - "Computational Biology"
+
+# Keywords matched across job title, description, requirements, skills, and experience
+match_keywords:
+  - "computational biology"
+  - "bioinformatics"
+  - "genomics"
+  - "proteomics"
+  - "transcriptomics"
+  - "biostatistics"
+  - "chemoinformatics"
+  - "cheminformatics"
+  - "molecular modeling"
+  - "data scientist"
+  - "ai scientist"
+
+# JobSpy settings (leave location and country_indeed null for a global search)
+jobspy:
+  sites:
+    - indeed
+    - linkedin
+    - glassdoor
+    - naukri
+  location: null
+  country_indeed: null
+  # Countries queried when neither location nor country_indeed is set (global search)
+  global_countries:
+    - india
+    - usa
+    - uk
+  # Always include remote jobs alongside city searches
+  include_remote: true
+  results_wanted: 20
+  distance: 50
+  hours_old: null
+  fetch_description: false
+  description_format: "markdown"
+  enforce_annual_salary: false
+  delay_between_terms: 5.0
+  # proxies: ["http://user:pass@host:port"]
+
+# Direct company/portal crawler settings (crawls all entries in companies.csv by default)
+company_crawler:
+  max_workers: 6
+  timeout_seconds: 15
+  filter_by_keywords: true
+  # Fetch detail pages on Workday / HTML career links so description, requirements, and experience are searched too
+  fetch_details: true
+  # Leave empty for global search; or e.g. ["india", "hyderabad", "bengaluru"]
+  location_filter: []
+
+# Past-24h LinkedIn hiring posts matching your keywords
+linkedin_posts:
+  enabled: true
+  hours_old: 24
+  require_hiring: true
+  timeout_seconds: 15
+  max_queries: 4
+
+# Resume PDF gap analysis (adds matched_requirements & missing_keywords ONLY to the 2nd summary CSV)
+resume:
+  enabled: true
+  # Leave null to auto-detect a resume PDF in the repository folder, or set a filename/path
+  path: null
+
+# Export settings
+export:
+  output_dir: "output"
+  summary_file: "output/jobs_summary.csv"
+  seen_file: "output/seen_jobs.json"
+  only_new: false
+  # Leave columns empty/null to export all 34 standard JobSpy columns
+  columns: null
