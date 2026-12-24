@@ -6,9 +6,9 @@ A general-purpose, extensible job search aggregator for **any domain**: **Comput
 
 ## How It Helps Your Job Search
 
-* **Surface Hidden & Direct-Apply Roles Early:** Many companies post openings on their own ATS or career pages (Greenhouse, Lever, Ashby, Workday) before—or without—promoting them heavily on job boards, and recruiters often announce roles on LinkedIn first. Aggregating direct company crawls alongside past-24h LinkedIn `"hiring"` posts helps you apply early.
-* **Replace Manual Tab-Hopping:** Instead of checking LinkedIn, Indeed, Naukri, Glassdoor, and dozens of company career pages one by one, a single command collects, filters, and deduplicates everything into clean, spreadsheet-ready CSVs.
-* **Prioritize Actionable Locations Automatically:** Global search with India-first sorting and automatic remote inclusion keeps local, remote, and international opportunities organized without manual spreadsheet cleanup.
+* **Surface Hidden & Direct Apply Roles Early:** Many companies post openings on their own ATS or career pages (Greenhouse, Lever, Ashby, Workday) before or without promoting them heavily on job boards, and recruiters often announce roles on LinkedIn first. Aggregating direct company crawls alongside past-24h LinkedIn `"hiring"` posts helps you apply early.
+* **Replace Manual Tab Hopping:** Instead of checking LinkedIn, Indeed, Naukri, Glassdoor, and dozens of company career pages one by one, a single command collects, filters, and deduplicates everything into clean, spreadsheet-ready CSVs.
+* **Prioritize Actionable Locations Automatically:** Global search with India first sorting and automatic remote inclusion keeps local, remote, and international opportunities organized without manual spreadsheet cleanup.
 * **Tailor Applications Faster with Resume Gap Analysis:** The summary CSV extracts `key_skills` for every role and compares them against your resume PDF (`matched_requirements` and `missing_keywords`), so you can immediately gauge fit and spot keywords to highlight before applying.
 * **Run Daily Checks Without Noise:** Use `--only-new` to export only openings that weren't in previous runs (`output/seen_jobs.json`), making daily or scheduled job checks effortless.
 
@@ -25,7 +25,7 @@ A general-purpose, extensible job search aggregator for **any domain**: **Comput
 * **Custom Company Lists + On-Demand Extra Companies:**
   * Always includes `companies.csv` (or `.xlsx`), supporting **Greenhouse**, **Lever**, **Ashby**, **Workday**, **Himalayas**, **JSON-LD (`schema.org/JobPosting`)**, embedded ATS discovery, and HTML job-link crawling.
   * Append extra companies anytime without editing `companies.csv` using `--extra-sources extra.csv` or `--add-company "Company=https://..."`.
-* **Deep Keyword Matching + Past-24h LinkedIn Hiring Posts:**
+* **Deep Keyword Matching + Past 24h LinkedIn Hiring Posts:**
   * Matches keywords across **title, description, requirements, skills, and experience**.
   * Includes publicly indexed `linkedin.com/posts` from the last **24 hours** containing `"hiring"` and your keywords.
 * **Dual CSV Outputs + Resume PDF Gap Analysis:**
