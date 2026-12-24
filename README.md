@@ -1,6 +1,6 @@
 # job-scrapper-bio
 
-A general-purpose, extensible job search aggregator for **any domain**—**Computational Biology**, **Bioinformatics**, **Data Science**, **Software Engineering**, and more. It combines major job boards, direct ATS & career-page crawlers for your custom company list (`companies.csv` / `.xlsx` plus optional extra company lists), and **past-24h LinkedIn hiring posts**, exporting full job data alongside a concise skill and resume-gap summary CSV.
+A general-purpose, extensible job search aggregator for **any domain**: **Computational Biology**, **Bioinformatics**, **Data Science**, **Software Engineering**, and more. It combines major job boards, direct ATS & career-page crawlers for your custom company list (`companies.csv` / `.xlsx` plus optional extra company lists), and **past-24h LinkedIn hiring posts**, exporting full job data alongside a concise skill and resume-gap summary CSV.
 
 ---
 
