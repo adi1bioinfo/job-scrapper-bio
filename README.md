@@ -82,7 +82,7 @@ The full filter matrix is also included as a spreadsheet in [`filter_options.csv
 ### Search, Location & Remote Filters
 | Flag | Default | Use Case |
 | :--- | :--- | :--- |
-| `QUERY` | `config.yaml` | Target any job title (e.g. `"Software Engineer"`, `"Data Scientist"`, `"Computational Biology"`). |
+| `QUERY ...` | `config.yaml` | Target one or more job titles (e.g. `"Data Scientist" "Data Analyst" "Research Scientist"` or comma-separated). |
 | `--location TEXT` | `null` (Global) | Search a specific city/region (remote opportunities are still included automatically). |
 | `--country-indeed C` | `null` (Global) | Scope Indeed/Glassdoor/SEEK to one country; omit for global search (`global_countries` in `config.yaml`). |
 | `--remote` | `false` | Return remote positions only. |

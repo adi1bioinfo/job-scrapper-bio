@@ -67,7 +67,7 @@ def build_parser() -> argparse.ArgumentParser:
     formatter = partial(argparse.RawDescriptionHelpFormatter, max_help_position=30)
     p = argparse.ArgumentParser(
         prog="bio-jobs",
-        usage="%(prog)s [QUERY] [options]",
+        usage="%(prog)s [QUERY ...] [options]",
         description=(
             "Search job boards via JobSpy, all companies in companies.csv/.xlsx (plus\n"
             "optional extra companies), and past-24h LinkedIn hiring posts across any domain\n"
@@ -79,7 +79,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
 
     search = p.add_argument_group("search (overrides config.yaml)")
-    search.add_argument("search_term", nargs="?", metavar="QUERY", help="job title / search term")
+    search.add_argument(
+        "search_term",
+        nargs="*",
+        metavar="QUERY",
+        help="one or more job titles / search terms (or comma-separated)",
+    )
     search.add_argument("--location", metavar="TEXT", help="city, state or country (default: global)")
     search.add_argument("--distance", type=int, metavar="N", help="miles (default 50)")
     search.add_argument("--remote", dest="is_remote", action="store_true", default=None, help="remote jobs only")
@@ -184,7 +189,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         jobs_df, report_df, written_files = run_pipeline(
             config_path=args.config,
-            search_term=args.search_term,
+            search_term=args.search_term or None,
             sources_override=args.sources,
             extra_sources=args.extra_sources,
             extra_companies=args.add_company,

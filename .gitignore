@@ -5,6 +5,11 @@ __pycache__/
 .pytest_cache/
 output/
 *.pdf
+/*.csv
+!companies.csv
+!filter_options.csv
+/*.jsonl
+/*.json
 *.egg-info/
 dist/
 build/

@@ -88,7 +88,7 @@ def matches_keywords(job: JobRecord, keywords: list[str]) -> bool:
         )
         if part
     ).lower()
-    return any(kw.lower() in haystack for kw in keywords)
+    return any(kw.lower() in haystack for kw in keywords if kw)
 
 
 def matches_location(
@@ -371,7 +371,7 @@ def save_jobs_file(df: pd.DataFrame, path: Path) -> Path:
 def run_pipeline(
     config_path: str | Path = "config.yaml",
     *,
-    search_term: str | None = None,
+    search_term: str | Sequence[str] | None = None,
     sources_override: str | Path | None = None,
     extra_sources: Sequence[str | Path] = (),
     extra_companies: Sequence[tuple[str, str]] = (),
@@ -422,10 +422,20 @@ def run_pipeline(
     eff_verbose = int(js_cfg.get("verbose", 1)) if verbose is None else verbose
     configure_logging(eff_verbose)
 
-    config_match_kws = [str(kw).lower() for kw in (cfg.get("match_keywords") or [])]
+    config_match_kws = [str(kw).strip().lower() for kw in (cfg.get("match_keywords") or []) if str(kw).strip()]
     if search_term is not None:
-        search_terms = [search_term]
-        default_match = [search_term.lower()]
+        raw_items = [search_term] if isinstance(search_term, str) else list(search_term)
+        search_terms = list(
+            dict.fromkeys(
+                part.strip()
+                for item in raw_items
+                for part in str(item).split(",")
+                if part.strip()
+            )
+        )
+        if not search_terms:
+            search_terms = list(cfg.get("search_terms") or ["Data Scientist"])
+        default_match = [kw.lower() for kw in search_terms]
     else:
         search_terms = list(cfg.get("search_terms") or ["Data Scientist"])
         default_match = list(
@@ -433,7 +443,7 @@ def run_pipeline(
         )
 
     match_keywords = (
-        [kw.lower() for kw in match_keywords_override]
+        [kw.strip().lower() for kw in match_keywords_override if kw and kw.strip()]
         if match_keywords_override is not None
         else default_match
     )
@@ -565,7 +575,7 @@ def run_pipeline(
             posts_hours if posts_hours is not None else (posts_cfg.get("hours_old") or 24)
         )
         post_keywords = (
-            [search_term] if search_term else list(cfg.get("search_terms") or match_keywords)
+            list(search_terms) if search_term else list(cfg.get("search_terms") or match_keywords)
         )
         for kw in match_keywords:
             if kw not in [p.lower() for p in post_keywords]:

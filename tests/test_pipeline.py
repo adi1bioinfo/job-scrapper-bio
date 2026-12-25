@@ -69,7 +69,7 @@ def test_cli_supports_job_title_and_jobspy_flags() -> None:
             "--only-new",
         ]
     )
-    assert args.search_term == "Bioinformatics Scientist"
+    assert args.search_term == ["Bioinformatics Scientist"]
     assert args.sites == ["indeed", "naukri"]
     assert args.location == "Bengaluru"
     assert args.country_indeed == "india"
@@ -79,6 +79,21 @@ def test_cli_supports_job_title_and_jobspy_flags() -> None:
     assert args.fields == ["title", "company", "job_url", "skills"]
     assert args.output == "bio.csv"
     assert args.only_new is True
+
+
+def test_cli_supports_multiple_job_titles() -> None:
+    parser = build_parser()
+    args = parser.parse_args(
+        [
+            "Data Scientist",
+            "Data Analyst",
+            "Research Scientist",
+            "--country-indeed",
+            "india",
+        ]
+    )
+    assert args.search_term == ["Data Scientist", "Data Analyst", "Research Scientist"]
+    assert args.country_indeed == "india"
 
 
 def test_load_sources_from_repo_csv() -> None:
